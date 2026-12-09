@@ -2,7 +2,7 @@
 
 <img src="assets/unity-gas-map.jpg" alt="Unity 발전소 디지털 트윈" width="100%"/>
 
-# 🐕 Doosan Quadruped Digital Twin
+#  Doosan Quadruped Digital Twin
 
 ### 사족보행 로봇이 가상 발전소를 스스로 순찰하며<br/>계기판 · 열화상 · 가스 누출을 점검하는 디지털 트윈
 
