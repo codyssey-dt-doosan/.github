@@ -2,7 +2,7 @@
 
 <img src="assets/unity-gas-map.jpg" alt="Unity 발전소 디지털 트윈" width="100%"/>
 
-#  Doosan Quadruped Digital Twin
+# Doosan Quadruped Digital Twin
 
 ### 사족보행 로봇이 가상 발전소를 스스로 순찰하며<br/>계기판 · 열화상 · 가스 누출을 점검하는 디지털 트윈
 
@@ -17,20 +17,21 @@
 ![C#](https://img.shields.io/badge/C%23-Unity-239120?style=flat-square&logo=csharp&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
-![OSQP](https://img.shields.io/badge/MPC-OSQP-6E4C9F?style=flat-square)
+![MPC](https://img.shields.io/badge/MPC-OSQP-6E4C9F?style=flat-square)
 ![RL](https://img.shields.io/badge/RL-Genesis%20PPO-FF6F00?style=flat-square)
+![Claude Code](https://img.shields.io/badge/AI%20Pair-Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)
 
-**코디세이(Codyssey) × 두산 디지털 트윈 팀 프로젝트** · 2026.09 ~ 2026.12
+**코디세이(Codyssey) × 두산 디지털 트윈 팀 프로젝트** · 2026.09 ~ 2026.12 · 5인
 
 <a href="https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped"><img src="https://img.shields.io/badge/📂_저장소_바로가기-32--dt--doosan--quadruped-181717?style=for-the-badge&logo=github"/></a>
 
-[📌 소개](#-프로젝트-소개) &nbsp;·&nbsp; [✨ 주요 기능](#-주요-기능) &nbsp;·&nbsp; [🛠 기술 스택](#-기술-스택) &nbsp;·&nbsp; [🚀 실행 방법](#-실행-방법) &nbsp;·&nbsp; [🖼 결과 화면](#-결과-화면) &nbsp;·&nbsp; [👥 팀원](#-팀원과-역할)
+[🧭 한눈에 보기](#-한눈에-보기) &nbsp;·&nbsp; [🎬 시연](#-시연) &nbsp;·&nbsp; [🤖 AI 활용](#-ai-활용) &nbsp;·&nbsp; [🧠 기술](#-기술-설계) &nbsp;·&nbsp; [✅ 검증](#-완성도와-검증) &nbsp;·&nbsp; [🚀 실행](#-실행-방법) &nbsp;·&nbsp; [👥 팀](#-팀원과-역할)
 
 </div>
 
 <br/>
 
-## 📌 프로젝트 소개
+## 🧭 한눈에 보기
 
 > **"사람이 들어가기 위험한 발전소 점검을, 로봇에게 맡기기 전에 가상 공간에서 먼저 검증한다."**
 
@@ -39,12 +40,72 @@
 
 <table>
 <tr>
-<td width="25%" align="center">🏭<br/><b>가상 플랜트</b><br/><sub>Gazebo에 복도·공장·발전소<br/>3가지 월드 구성</sub></td>
-<td width="25%" align="center">🦿<br/><b>험지 보행</b><br/><sub>계단·배관·경사로를<br/>MPC와 RL로 극복</sub></td>
-<td width="25%" align="center">🔍<br/><b>자율 점검</b><br/><sub>계기판 판독 · 과열 감지<br/>· 가스 누출원 탐색</sub></td>
-<td width="25%" align="center">🖥️<br/><b>실시간 관제</b><br/><sub>Unity HDRP 미러 +<br/>웹 3D 대시보드</sub></td>
+<th width="33%">🤖 AI 활용</th>
+<th width="33%">🧠 기술 · 완성도</th>
+<th width="33%">🎬 발표 · 시연</th>
+</tr>
+<tr>
+<td valign="top">
+
+**로봇 안의 AI**
+- 🦿 PPO **강화학습** 보행 · 기립 정책
+- 👁️ **컴퓨터 비전** 계기판 판독
+- 🌡️ RGB · **열화상 정합**
+- 💨 **누출원 탐색** 알고리즘
+
+**개발 과정의 AI**
+- 🤝 Claude Code 페어 프로그래밍<br/>(AI 공동 작성 커밋 **28개**)
+- 📐 구현 전 **설계 spec** 문서화
+
+</td>
+<td valign="top">
+
+**ROS 2 통합 시스템**
+- 3개 모듈 + 관제를 **토픽 계약**으로 결합
+- 목표 충돌은 **우선순위 mux**로 해결
+- 1 kHz 토크 루프 **프로세스 분리**
+
+**정량 검증**
+- 테스트 코드 **69개 파일**
+- 실측 기록 JSON **18개**
+- 실패 · 한계까지 [REPORT](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md)에 기록
+
+</td>
+<td valign="top">
+
+**한 번에 재현**
+- 🐳 **Docker 명령 3줄**로 재현
+- 🎮 Unity **Play 한 번**에 자동 순찰
+
+**보여줄 수 있는 결과**
+- 🖥️ 실시간 3D 관제 대시보드
+- 🎯 누출원 판정 오차 **0.48 m**
+- 🏠 홈 도킹 오차 **0.147 m**
+
+</td>
+</tr>
+<tr>
+<td align="center"><a href="#-ai-활용"><b>AI 활용 자세히 →</b></a></td>
+<td align="center"><a href="#-기술-설계"><b>기술 설계 자세히 →</b></a></td>
+<td align="center"><a href="#-시연"><b>시연 자세히 →</b></a></td>
 </tr>
 </table>
+
+### 📊 핵심 성과
+
+<table>
+<tr>
+<td align="center" width="20%"><h2>20 / 20</h2><sub>💨 가스 누출원 탐색<br/>(오차 0.3 ~ 0.6 m)</sub></td>
+<td align="center" width="20%"><h2>80 / 80</h2><sub>🔋 배터리 소진 전<br/>자율 복귀</sub></td>
+<td align="center" width="20%"><h2>30 / 30</h2><sub>🦿 RL 관절 기립<br/>전도 회복</sub></td>
+<td align="center" width="20%"><h2>&lt; 2 %</h2><sub>🔍 계기판 판독 오차<br/>(풀스케일 대비)</sub></td>
+<td align="center" width="20%"><h2>9 / 9</h2><sub>🎮 Unity 통합<br/>시나리오 검사 PASS</sub></td>
+</tr>
+</table>
+
+<br/>
+
+## 🎬 시연
 
 ### 🔄 한 번의 순찰 시나리오
 
@@ -60,32 +121,127 @@ flowchart LR
     G --> A
 ```
 
-### 🧩 시스템 구성
+### 🖼 결과 화면
 
-```mermaid
-flowchart LR
-  subgraph VP["🏭 가상 플랜트"]
-    GZ["Gazebo Harmonic<br/>물리 · 센서"]
-    UM["Unity 6 HDRP 미러<br/>렌더 · 점검 HUD"]
-  end
-  subgraph AI["🤖 ROS 2 AI 모듈"]
-    M1["모듈 1 · 보행"]
-    M2["모듈 2 · 점검"]
-    M3["모듈 3 · 가스 안전"]
-  end
-  WEB["🖥️ 웹 관제<br/>Three.js 3D 트윈"]
-
-  GZ -- "LiDAR · IMU · RGB · 열화상" --> AI
-  AI -- "/cmd_vel · 관절 토크" --> GZ
-  GZ -. "WebSocket 브리지" .-> UM
-  AI -- "rosbridge · MJPEG" --> WEB
-```
-
-<sub>여러 모듈이 동시에 목표를 내면 **자율 복귀 → 누출원 추적 → 순찰** 순으로 우선순위를 정해 하나만 보행 모듈에 전달합니다.</sub>
+<p align="center">
+  <img src="assets/unity-mirror.png" width="100%" alt="Unity HDRP 디지털 트윈 미러"/>
+</p>
+<p align="center"><b>🎮 Unity HDRP 디지털 트윈 미러</b><br/><sub>Gazebo에서 걷는 로봇을 Unity 발전소에 실시간 반영 · 로봇 카메라 화면과 점검 HUD 표시</sub></p>
 
 <br/>
 
-## ✨ 주요 기능
+<p align="center">
+  <img src="assets/dashboard.png" width="100%" alt="웹 3D 관제 대시보드"/>
+</p>
+<p align="center"><b>🖥️ 웹 3D 관제 대시보드</b><br/><sub>로봇 속도 · 순찰 상태 · 전도 감시, 실시간 3D 트윈, 전방 · 열화상 카메라 LIVE</sub></p>
+
+<br/>
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="assets/unity-gas-map.jpg" height="250" alt="가스탱크 누출 구역"/></td>
+<td width="50%" align="center"><img src="assets/unity-native-gauges.jpg" height="250" alt="3연장 계기판 판독"/></td>
+</tr>
+<tr>
+<td align="center"><b>💨 가스탱크 누출 구역 탐지</b><br/><sub>경보 → 정지 → 지나온 경로로 복귀 → 홈 도킹 (오차 0.147 m)</sub></td>
+<td align="center"><b>🔍 원본 설비 3연장 계기판 판독</b><br/><sub>3개 계기판 모두 신뢰도 0.94 ~ 0.98로 판독</sub></td>
+</tr>
+</table>
+
+### 🎤 3분 시연 순서
+
+| 시간 | 화면 | 보여주는 것 | 확인 포인트 |
+|:---:|:---:|------|------|
+| `0:00` | 🎮 Unity | **Play** 버튼 한 번 → 로봇 · 순찰 자동 초기화 | 수동 설정 없이 바로 출발 |
+| `0:30` | 🎮 Unity | 웨이포인트 순찰 → 계기판 **정면 정렬 후 판독** | 3연장 계기판 신뢰도 0.94 ~ 0.98 |
+| `1:15` | 🎮 Unity | 가스탱크 접근 → **경보 → 정지 → 역순 복귀** | 첫 경보 53.36 ppm, 복귀 9단계 |
+| `2:00` | 🎮 Unity | 홈 도킹 | 홈 정지 오차 **0.147 m** |
+| `2:20` | 🖥️ 웹 | 3D 트윈 · 카메라 LIVE · 이벤트 기록 | 위치 · 가스 · 점검 결과 실시간 표시 |
+
+<sub>수치는 Unity 통합 검증 기록 [`docs/validation/unity-gas-map-integration.json`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/docs/validation/unity-gas-map-integration.json) · [`unity-native-gauges.json`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/docs/validation/unity-native-gauges.json) 기준입니다.</sub>
+
+<br/>
+
+## 🤖 AI 활용
+
+AI는 **로봇의 두뇌**와 **팀의 개발 파트너**, 두 곳에서 썼습니다.
+
+### 1️⃣ 로봇 안의 AI — 문제마다 맞는 기법을 골랐습니다
+
+| 해결할 문제 | 적용한 AI · 최적화 기법 | 결과 |
+|------|------|------|
+| 🦿 험지에서 넘어지지 않고 걷기 | **Genesis PPO 강화학습** 보행 정책<br/><sub>마찰 · 질량 · 게인 · 지연 도메인 무작위화, Sim2Sim 설정 공유</sub> | 험지 10조건 PASS **15/30**<br/><sub>MPC 6/30 대비 2.5배</sub> |
+| 🤸 넘어진 뒤 스스로 일어서기 | **PPO 기립 정책** + 시작 자세 커리큘럼<br/><sub>웅크림 → 엎드림 → 옆 → 뒤집힘</sub> | 기립 **30/30**, 평균 3.2 ~ 3.8 s<br/><sub>기존 자세 리셋 5.6 s</sub> |
+| 🧭 장애물 사이 경로 찾기 | **샘플링 MPC**<br/><sub>729개 입력 시퀀스 롤아웃 · receding horizon</sub> | 복도 · 공장 순찰 **완주** |
+| 🔍 아날로그 계기판 읽기 | **컴퓨터 비전**<br/><sub>HSV 패널 검출 → Otsu → 타원 정면화 → 극좌표 바늘 검출</sub> | 판독 오차 **< 2 % FS**<br/><sub>불확실하면 NaN으로 거부</sub> |
+| 🌡️ 과열 지점 위치 찾기 | **RGB · 열화상 호모그래피 정합** + 3D raycast 추적<br/><sub>H = S · K<sub>rgb</sub> · K<sub>th</sub><sup>-1</sup></sub> | 바닥 반사 오탐 배제 |
+| 💨 보이지 않는 가스 누출원 찾기 | **하이브리드 탐색**<br/><sub>바람 + 농도 구배 + Archimedean 나선 탈출 + tabu</sub> | **20/20** 성공<br/><sub>구배만 쓰면 2/20</sub> |
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="assets/factory_hybrid.png" alt="하이브리드 누출원 탐색"/></td>
+<td width="50%" align="center"><img src="assets/factory_gradient.png" alt="구배만 사용한 탐색"/></td>
+</tr>
+<tr>
+<td align="center"><b>✅ 하이브리드 탐색</b><br/><sub>가짜 농도 봉우리를 나선으로 탈출 → 누출원 도달</sub></td>
+<td align="center"><b>❌ 구배만 사용 (비교 실험)</b><br/><sub>가짜 봉우리에 갇혀 누출원에 못 감</sub></td>
+</tr>
+</table>
+
+### 2️⃣ 개발 과정의 AI — Claude Code와 함께 일한 방식
+
+처음 다루는 ROS 2 · 로봇 제어 · 비전을 4개월 안에 통합하기 위해, AI를 **코드 생성기가 아닌 학습 · 설계 · 검증 파트너**로 썼습니다.
+
+```mermaid
+flowchart LR
+  A["📚 학습<br/>개념 정리 노트"] --> B["📐 설계<br/>spec 문서"]
+  B --> C["🧪 구현<br/>순수 함수 + 테스트"]
+  C --> E["📏 검증<br/>시뮬레이션 실측"]
+  E --> F["📊 기록<br/>REPORT · JSON"]
+  E -. "🔎 실패하면 원인 분석" .-> B
+```
+
+| AI와 함께 한 일 | 저장소에 남은 근거 |
+|------|------|
+| 📚 **학습** — 처음 쓰는 ROS 2 · cv_bridge · OpenCV를 단계별로 정리 | [`gauge_ocr/STUDY.md`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/module2_inspection/gauge_ocr/STUDY.md) · [`thermal_fusion/STUDY.md`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/module2_inspection/thermal_fusion/STUDY.md) |
+| 📐 **설계** — 구현 전에 목표 · 비목표 · 제약 · 검토한 대안을 문서로 확정 | [`docs/superpowers/specs/`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/tree/main/docs/superpowers/specs/) · [`inspection_interface_design.md`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/module2_inspection/docs/inspection_interface_design.md) |
+| 🧪 **구현** — ROS 없이 테스트할 수 있는 순수 함수부터 만들고 노드에 연결 | 테스트 코드 69개 파일<br/><sub>`gauge_ocr` 80 · `thermal_fusion` 42 · `inspection_common` 39 passed</sub> |
+| 🔎 **디버깅** — 실측 로그에서 원인을 좁히고, 고친 뒤 같은 조건으로 다시 측정 | [REPORT §2.4 통합 트러블슈팅](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#24-시스템-통합-과정과-문제-해결) |
+| 📏 **검증** — 시나리오별 PASS / FAIL 결과를 기계가 읽을 수 있는 기록으로 저장 | [`docs/validation/*.json`](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/tree/main/docs/validation/) 18개 |
+
+> [!IMPORTANT]
+> **AI를 쓰며 지킨 원칙**
+> - **수치는 실행 결과에서만** — 보고서의 모든 수치는 실행 로그 · 단위 테스트 · 검증 JSON에서 옮겼습니다.
+> - **못 잰 것은 못 쟀다고** — 측정하지 못한 항목과 한계를 [REPORT §6](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#6-한계와-남은-일)에 그대로 남겼습니다.
+> - **기본 동작은 지킨다** — 새 기능은 옵트인 인자로 추가해, 기존 실행 경로가 바뀌지 않는지 회귀 측정했습니다.
+
+<br/>
+
+## 🧠 기술 설계
+
+### 🧩 시스템 구성
+
+```mermaid
+flowchart TB
+  subgraph VP["🏭 가상 플랜트"]
+    direction LR
+    GZ["Gazebo Harmonic<br/>물리 · 센서"] -. "WebSocket 브리지" .-> UM["Unity 6 HDRP 미러<br/>렌더 · 점검 HUD"]
+  end
+  subgraph AI["🤖 ROS 2 AI 모듈"]
+    direction LR
+    M2["🔍 모듈 2<br/>설비 점검"] --> MUX{{"목표 우선순위<br/>복귀 > 추적 > 순찰"}}
+    M3["💨 모듈 3<br/>가스 안전"] --> MUX
+    MUX --> M1["🦿 모듈 1<br/>험지 보행"]
+  end
+  subgraph MS["🖥️ 관제"]
+    WEB["웹 3D 대시보드<br/>Three.js · 카메라 LIVE"]
+  end
+  VP -- "LiDAR · IMU · RGB · 열화상" --> AI
+  AI -- "/cmd_vel · 관절 토크" --> VP
+  AI -- "rosbridge · MJPEG" --> MS
+```
+
+### ✨ 모듈별 핵심 기능
 
 <table>
 <tr>
@@ -93,8 +249,8 @@ flowchart LR
 
 #### 🦿 모듈 1 · 험지 보행
 - **LiDAR 높이 지도**로 지형과 통과 가능 여부 계산
-- **SRB 힘·토크 MPC + 1 kHz 관절 서보**로 12관절 보행
-- 지도 기반 **발 디딤 위치 선택**으로 계단·배관 통과
+- **SRB 힘 · 토크 MPC + 1 kHz 관절 서보**로 12관절 보행
+- 지도 기반 **발 디딤 위치 선택**으로 계단 · 배관 통과
 - 경사에서 **Trot ↔ Crawl 자동 전환**
 - 넘어지면 **관절 토크로 스스로 기립**
 - 보너스: **강화학습(PPO) 보행 정책**과 MPC 비교
@@ -107,7 +263,7 @@ flowchart LR
 - 웨이포인트 **자율 순찰** 경로
 - OpenCV로 **아날로그 게이지 바늘 → bar 값** 판독
 - 계기판 정면 정렬 후 판독 시작
-- **RGB·열화상 정합**으로 과열 지점 검출과 3D 위치 추정
+- **RGB · 열화상 정합**으로 과열 지점 검출과 3D 위치 추정
 
 </td>
 </tr>
@@ -125,27 +281,64 @@ flowchart LR
 
 #### 🖥️ 디지털 트윈 미러 & 관제
 - Gazebo 로봇을 **Unity 6 HDRP 발전소**에 실시간 반영
-- Unity HUD로 **계기판·가스·열화상** 표시
+- Unity HUD로 **계기판 · 가스 · 열화상** 표시
 - Unity Play만 누르면 시뮬레이터 **자동 초기화 후 순찰 시작**
-- 브라우저 **Three.js 3D 대시보드**: 위치·궤적·목표·가스·경보·카메라
+- 브라우저 **Three.js 3D 대시보드**: 위치 · 궤적 · 목표 · 가스 · 경보 · 카메라
 
 </td>
 </tr>
 </table>
 
+### 🔧 핵심 설계 결정
+
+| 부딪힌 문제 | 내린 결정 | 효과 |
+|------|------|------|
+| 여러 모듈이 동시에 이동 목표를 냄 | **목표 우선순위 계약** — 빈 `frame_id`는 "지금 비활성"으로 약속 | 모듈끼리 서로 몰라도 됨 (서비스 · 액션 없이 토픽만) |
+| 50 Hz QP 계산이 1 kHz 토크 루프를 막음 | 토크 루프 `joint_servo`를 **별도 프로세스로 분리** | 서보 끊김 0, 최신 명령만 사용 |
+| 640×480 영상이 상태 메시지 채널을 막음 | 영상은 **MJPEG**, 상태는 rosbridge **throttle + queue 1** | 늦은 메시지가 쌓이지 않는 관제 |
+| 계기판을 잘못 읽으면 위험 판단이 틀어짐 | 신뢰도가 낮으면 **값 대신 NaN** — 오독보다 거부 | 지름 12 px 영상은 오독 대신 거부 |
+
+<details>
+<summary><b>🐛 통합 트러블슈팅 하이라이트 (펼치기)</b></summary>
 <br/>
 
-## 🛠 기술 스택
+세 모듈을 `full_system.launch.py` 하나로 합치며 만난 문제들입니다. 전체 기록은 [REPORT §2.4](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#24-시스템-통합-과정과-문제-해결)에 커밋 해시와 함께 있습니다.
 
-| 분류 | 기술 |
-|:---:|------|
-| **로봇 미들웨어** | ROS 2 Jazzy · ros_gz_bridge · CycloneDDS · rosbridge_suite · web_video_server |
-| **시뮬레이션** | Gazebo Harmonic (물리·LiDAR·IMU·카메라·열화상) · Unity 6 (6000.6) HDRP |
-| **보행 제어** | SRB MPC (OSQP) · 샘플링 MPC 내비게이션 · Elevation Map · Genesis PPO 강화학습 |
-| **비전·인식** | OpenCV (게이지 판독, RGB·열화상 정합) · NumPy · SciPy |
-| **관제** | Three.js · roslib.js · HTML / CSS / JavaScript |
-| **언어** | Python 3.12 · C# · SDF / URDF / XML |
-| **인프라·테스트** | Docker · Docker Compose · colcon · pytest |
+| 증상 | 원인 | 해결 |
+|------|------|------|
+| 가스 탐색이 기동 직후 순찰을 가로챔 | 가스를 감지하기 전에도 탐색 목표를 계속 발행 | 추적 단계 이후에만 목표 발행 + 회귀 테스트 추가 |
+| 누출원 탐색 성공률이 20/20 → 2/20으로 떨어진 구성 | 런치 인자 `mode`가 전역으로 새어 다른 노드 설정을 덮음 | include에 `mode:=hybrid` 명시 + 누수 테스트 2개 |
+| 옆에서 40 N으로 밀면 5/5 전도 | 착지점을 잠근 뒤 외란으로 몸이 밀려도 착지점이 고정 | 잠금 뒤 측방 재조정 → 전도 **0/3** |
+| 기립 후 다시 걸으면 재전도 | 누운 동안 쌓인 LiDAR 셀이 발밑 지도를 오염 | 전도 중 지도 누적 정지 · 재개 시 캐시 초기화 → 재보행 **3/3** |
+
+</details>
+
+<br/>
+
+## ✅ 완성도와 검증
+
+| 항목 | 결과 |
+|------|------|
+| 🦿 순찰 완주 | 복도 · 공장 월드 다리 보행 순찰 각 **3/3 완주** |
+| 🔗 세 모듈 통합 | 가스 감지 → 누출원 판정(실제 위치와 **0.48 m**) → 복귀 → 순찰 재개 |
+| 🧠 RL 험지 보행 | 험지 10조건 PASS **15/30** (MPC 6/30 대비 2.5배) |
+| ⚡ 전도 회복 시간 | 관절 기립 평균 **3.2 ~ 3.8 s** (기존 자세 리셋 5.6 s) |
+| 🎮 Unity 통합 시나리오 | 계기판 → 공장기계 → 누출 경보 → 복귀 → 홈 도킹 검사 **9/9 PASS** |
+
+<sub>전체 실험 조건과 수치는 [REPORT §3 결과](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#3-결과)에 정리했습니다.</sub>
+
+<details>
+<summary><b>🚧 알고 있는 한계와 다음 단계 (펼치기)</b></summary>
+<br/>
+
+- **세 모듈 동시 실측 반복**: 기본 스택에서 감지 → 탐색 → 판정 → 복귀 → 순찰 재개를 1회 확인했고, 다리 보행 위 반복 실측은 남았습니다.
+- **Gazebo 계기판**: Gazebo 게이지 모델에 바늘이 없어, 판독 정확도는 단위 테스트와 Unity 경로에서 검증했습니다.
+- **열화상 목표 연동**: 과열 지점 점검 목표는 계산하지만 아직 우선순위 mux에 연결하지 않았습니다.
+- **순찰 순서 최적화**: 정차점이 월드마다 3곳이라 순서를 손으로 정했고, TSP 최적화는 넣지 않았습니다.
+
+자세한 내용은 [REPORT §6](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#6-한계와-남은-일)에 있습니다.
+
+</details>
 
 <br/>
 
@@ -177,7 +370,7 @@ docker compose run --rm --service-ports --name doosan-sim sim bash -lc "
 
 👉 **http://localhost:8080/?world=factory**
 
-로봇이 순찰하며 계기판을 읽고, 가스 누출원을 찾아간 뒤 홈으로 돌아오는 과정을 볼 수 있습니다. 종료는 `Ctrl+C`.
+로봇이 순찰하며 계기판을 읽고, 가스 누출원을 찾아간 뒤 홈으로 돌아오는 과정을 볼 수 있습니다. 종료는 <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 
 <details>
 <summary><b>🎮 (선택) Unity 디지털 트윈 미러로 보기</b></summary>
@@ -214,60 +407,18 @@ docker compose up --build   # Gazebo(unity_plant 월드) + Unity 브리지 + 웹
 
 <br/>
 
-## 🖼 결과 화면
+## 🛠 기술 스택
 
-<p align="center">
-  <img src="assets/unity-mirror.png" width="100%"/>
-</p>
-<p align="center"><b>🎮 Unity HDRP 디지털 트윈 미러</b><br/><sub>Gazebo에서 걷는 로봇을 Unity 발전소에 실시간 반영 · 로봇 카메라 화면과 점검 HUD 표시</sub></p>
-
-<br/>
-
-<p align="center">
-  <img src="assets/dashboard.png" width="100%"/>
-</p>
-<p align="center"><b>🖥️ 웹 3D 관제 대시보드</b><br/><sub>로봇 속도·순찰 상태·전도 감시, 실시간 3D 트윈, 전방·열화상 카메라 LIVE</sub></p>
-
-<br/>
-
-<table>
-<tr>
-<td width="50%" align="center"><img src="assets/unity-gas-map.jpg"/></td>
-<td width="50%" align="center"><img src="assets/unity-native-gauges.jpg"/></td>
-</tr>
-<tr>
-<td align="center"><b>💨 가스탱크 누출 구역 탐지</b><br/><sub>경보 → 정지 → 지나온 경로로 복귀 → 홈 도킹 (오차 0.147 m)</sub></td>
-<td align="center"><b>🔍 원본 설비 3연장 계기판 판독</b><br/><sub>3개 계기판 모두 신뢰도 0.94 ~ 0.98로 판독</sub></td>
-</tr>
-<tr>
-<td width="50%" align="center"><img src="assets/factory_hybrid.png"/></td>
-<td width="50%" align="center"><img src="assets/factory_gradient.png"/></td>
-</tr>
-<tr>
-<td align="center"><b>✅ 하이브리드 누출원 탐색</b><br/><sub>바람 + 구배 + 나선 탈출 → <b>20 / 20 성공</b></sub></td>
-<td align="center"><b>❌ 구배만 사용 (비교)</b><br/><sub>가짜 농도 봉우리에 갇힘 → 2 / 20 성공</sub></td>
-</tr>
-</table>
-
-### 📊 주요 성과
-
-<table>
-<tr>
-<td align="center"><h2>20/20</h2><sub>가스 누출원 탐색 성공<br/>(factory, 오차 0.3~0.6 m)</sub></td>
-<td align="center"><h2>80/80</h2><sub>배터리 소진 전<br/>자율 복귀 성공</sub></td>
-<td align="center"><h2>30/30</h2><sub>RL 관절 기립<br/>전도 회복 성공</sub></td>
-<td align="center"><h2>&lt; 2%</h2><sub>게이지 판독 오차<br/>(풀스케일 대비)</sub></td>
-</tr>
-</table>
-
-| 항목 | 결과 |
-|------|------|
-| 🦿 순찰 완주 | 복도 · 공장 월드 다리 보행 순찰 각 **3/3 완주** |
-| 🔗 세 모듈 통합 | 가스 감지 → 누출원 판정(실제 위치와 **0.48 m**) → 복귀 → 순찰 재개 |
-| 🧠 RL 험지 보행 | 험지 10조건 PASS **15/30** (MPC 6/30 대비 2.5배) |
-| ⚡ 전도 회복 시간 | 관절 기립 평균 **3.2 ~ 3.8 s** (기존 자세 리셋 5.6 s) |
-
-<sub>전체 실험 조건과 수치는 [REPORT.md](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md#3-결과)에 정리했습니다.</sub>
+| 분류 | 기술 |
+|:---:|------|
+| **로봇 미들웨어** | ROS 2 Jazzy · ros_gz_bridge · CycloneDDS · rosbridge_suite · web_video_server |
+| **시뮬레이션** | Gazebo Harmonic (물리 · LiDAR · IMU · 카메라 · 열화상) · Unity 6 (6000.6) HDRP |
+| **보행 제어** | SRB MPC (OSQP) · 샘플링 MPC 내비게이션 · Elevation Map · Genesis PPO 강화학습 |
+| **비전 · 인식** | OpenCV (게이지 판독, RGB · 열화상 정합) · NumPy · SciPy |
+| **관제** | Three.js · roslib.js · HTML / CSS / JavaScript |
+| **언어** | Python 3.12 · C# · SDF / URDF / XML |
+| **인프라 · 테스트** | Docker · Docker Compose · colcon · pytest |
+| **AI 개발 도구** | Claude Code (페어 프로그래밍 · 설계 spec · 테스트 · 디버깅) |
 
 <br/>
 
@@ -303,13 +454,19 @@ docker compose up --build   # Gazebo(unity_plant 월드) + Unity 브리지 + 웹
 </tr>
 </table>
 
+<details>
+<summary><b>📋 팀원별 주요 작업 (펼치기)</b></summary>
+<br/>
+
 | 팀원 | 주요 작업 |
 |:---:|------|
 | **도훈** | LiDAR 높이 지도, SRB 토크 MPC · 1 kHz 관절 서보, 발 디딤, Trot/Crawl 전환, 전도 회복, RL 보행 학습, Gazebo 월드와 Docker 통합, 실험 보고서 |
-| **김태우** | 순찰 경로, Unity 6 HDRP 발전소 씬과 Gazebo 미러, Unity 점검 HUD(계기판·가스·열화상), Play 시 자동 초기화, 관제 대시보드 개선, 실행 가이드 |
-| **운학** | 게이지 바늘 판독(`gauge_ocr`), RGB·열화상 융합(`thermal_fusion`), 점검 위치 계산 공용 패키지(`inspection_common`) |
-| **채현** | 가우시안 플룸 모델, 누출원 탐색(바람·구배·나선 탈출), 배터리 기반 자율 복귀, 오프라인 2D 시뮬레이터 |
+| **김태우** | 순찰 경로, Unity 6 HDRP 발전소 씬과 Gazebo 미러, Unity 점검 HUD(계기판 · 가스 · 열화상), Play 시 자동 초기화, 관제 대시보드 개선, 실행 가이드 |
+| **운학** | 게이지 바늘 판독(`gauge_ocr`), RGB · 열화상 융합(`thermal_fusion`), 점검 위치 계산 공용 패키지(`inspection_common`) |
+| **채현** | 가우시안 플룸 모델, 누출원 탐색(바람 · 구배 · 나선 탈출), 배터리 기반 자율 복귀, 오프라인 2D 시뮬레이터 |
 | **수현** | Three.js 3D 관제 대시보드, 로봇 카메라 MJPEG 패널, Docker 빌드 수정 |
+
+</details>
 
 <br/>
 
@@ -323,7 +480,7 @@ docker compose up --build   # Gazebo(unity_plant 월드) + Unity 브리지 + 웹
 ├── 💨 module3_gas_safety/   plume_sim · source_seeking · return_to_home
 ├── 🖥️ monitoring/web/       Three.js 3D 관제 대시보드
 ├── 🎮 unity/                Unity 6 연동 스크립트 · 씬 · 브리지
-├── 📄 docs/                 설계 메모 · 캡처 · 검증 기록
+├── 📄 docs/                 설계 spec · 캡처 · 검증 기록(validation)
 ├── 🐳 Dockerfile · compose.yaml
 ├── 📘 RUNNING.md            상세 실행 가이드
 └── 📊 REPORT.md             실험 보고서
@@ -337,6 +494,7 @@ docker compose up --build   # Gazebo(unity_plant 월드) + Unity 브리지 + 웹
 | [REPORT.md](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/REPORT.md) | 알고리즘 흐름도, 정량 실험 결과, 트러블슈팅, 한계 |
 | [unity/ROS2.md](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/unity/ROS2.md) · [unity/INSPECTION.md](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/unity/INSPECTION.md) | Unity 연동과 점검 씬 |
 | [docs/architecture.md](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/blob/main/docs/architecture.md) | 설계 메모 |
+| [docs/superpowers/specs/](https://github.com/codyssey-dt-doosan/32-dt-doosan-quadruped/tree/main/docs/superpowers/specs/) | 기능별 설계 spec (발 디딤 · 모듈 1 통합) |
 
 <div align="center">
 <br/>
